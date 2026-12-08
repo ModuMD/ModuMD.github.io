@@ -75,13 +75,13 @@
         { "@type": "Question", "name": "支援哪些作業系統？",
           "acceptedAnswer": { "@type": "Answer", "text": "目前提供 Windows 10／11 版本；macOS 版開發中。" } },
         { "@type": "Question", "name": "怎麼把 Modu 設成 .md 的預設開啟程式？",
-          "acceptedAnswer": { "@type": "Answer", "text": "安裝程式會自動註冊 .md 與 .markdown 的檔案關聯。若 Windows 仍以其他程式開啟，在 .md 檔上按右鍵 →「開啟檔案」→「選擇其他應用程式」，選 Modu 並勾選「一律使用此應用程式」。" } },
+          "acceptedAnswer": { "@type": "Answer", "text": "安裝時會自動註冊 .md 與 .markdown。若仍由其他程式開啟，右鍵 →「開啟檔案」→「選擇其他應用程式」，選 Modu 並勾選「一律使用此應用程式」。" } },
         { "@type": "Question", "name": "Modu 會改動我的檔案編碼或換行嗎？",
-          "acceptedAnswer": { "@type": "Answer", "text": "不會。Modu 會偵測並保留原檔的編碼（UTF-8、含 BOM 的 UTF-8、Big5 等）與換行字元（CRLF／LF），存檔後位元組與原本的格式一致。" } },
+          "acceptedAnswer": { "@type": "Answer", "text": "不會。編碼（UTF-8、BOM、Big5 等）與換行（CRLF／LF）都原樣保留。" } },
         { "@type": "Question", "name": "Modu 需要網路或帳號嗎？",
-          "acceptedAnswer": { "@type": "Answer", "text": "不需要。Modu 是離線的桌面 App，文件只存在你的電腦上，不需要註冊帳號。只有檢查更新與顯示文件中的網路圖片時才會連網。" } },
+          "acceptedAnswer": { "@type": "Answer", "text": "不需要。文件只存在你的電腦，免註冊；只有檢查更新與載入網路圖片時才連網。" } },
         { "@type": "Question", "name": "Modu 和其他 Markdown 編輯器有什麼不同？",
-          "acceptedAnswer": { "@type": "Answer", "text": "Modu 以「開啟速度」與「安靜閱讀」為優先：採用 Tauri 與系統內建 WebView，不自帶瀏覽器核心，執行檔約 10 MB，雙擊 .md 約 0.12 秒就看到渲染好的內容；預設是檢視模式，需要時再切換到即時編輯或原始碼。" } }
+          "acceptedAnswer": { "@type": "Answer", "text": "更快、更安靜：執行檔約 10 MB，雙擊 .md 約 0.12 秒開啟；預設純閱讀，需要時再切換編輯。" } }
       ]
     }
   ]
@@ -106,7 +106,7 @@
         <a href="#faq">常見問題</a>
       </nav>
       <a class="lang" href="en/" hreflang="en" lang="en">English</a>
-      <a class="btn btn-primary btn-sm" href="https://github.com/ModuMD/modu-release/releases/latest">下載</a>
+      <a class="btn btn-primary btn-sm" data-dl href="https://github.com/ModuMD/modu-release/releases/latest">下載</a>
     </div>
   </header>
 
@@ -116,9 +116,9 @@
         <img class="logo" src="assets/icon-192.png" width="84" height="84" alt="Modu 默讀 App 圖示">
         <h1>Modu <span class="zh">默讀</span><br>極簡 Markdown 閱讀器與編輯器</h1>
         <p class="tagline">讀時無聲，寫時無擾。</p>
-        <p class="lead">設為 .md 預設程式後，雙擊檔案約 <strong>0.12 秒</strong>就看到渲染好的內容，快得像記事本。需要改字時，切到即時編輯就好。</p>
+        <p class="lead">雙擊就開，像記事本一樣快；除了讀寫，什麼都不打擾。</p>
         <div class="cta">
-          <a class="btn btn-primary" href="https://github.com/ModuMD/modu-release/releases/latest">
+          <a class="btn btn-primary" data-dl href="https://github.com/ModuMD/modu-release/releases/latest">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z" />
             </svg>
@@ -126,7 +126,7 @@
           </a>
           <a class="btn btn-ghost" href="#highlights">看看實際操作</a>
         </div>
-        <p class="meta"><span>v0.2.0</span><span>Windows 10／11</span><span>約 10 MB</span><span>8 種介面語言</span></p>
+        <p class="meta"><span data-ver>v0.2.0</span><span>Windows 10／11</span><span>約 10 MB</span><span>8 種介面語言</span></p>
       </div>
       <div class="shot">
         <figure>
@@ -155,16 +155,16 @@
       <div class="wrap">
         <div class="eyebrow">亮點</div>
         <h2 id="h-highlights">開、貼、看，都不用等</h2>
-        <p class="sub">三件每天都會做的小事，Modu 讓它們快到感覺不到。以下都是 Modu 實際操作的錄影。</p>
+        <p class="sub">三件每天都會做的小事，Modu 讓它們快到感覺不到。以下都是 Modu 操作演示。</p>
         <div class="show reveal" id="speed-demo">
           <div class="show-text">
             <div class="eyebrow"><span class="num">01</span>啟動速度</div>
             <h3>雙擊 .md，0.12 秒就看到內容</h3>
-            <p>Modu 不自帶瀏覽器核心，由 Rust 直接讀檔、渲染；首屏只做「讀檔＋顯示」這一件事，Mermaid 與編輯器都等畫面出來後才在背景載入。設為 .md 預設程式之後，開文件就像開記事本。</p>
+            <p>不自帶瀏覽器核心，由 Rust 直接讀檔、渲染；Mermaid 與編輯器等畫面出來後才在背景載入。</p>
             <ul class="ticks">
-              <li>冷啟動到視窗出現約 <strong>120 ms</strong>（Windows 11 實測）</li>
-              <li>Modu 已在執行時，再開一份直接在同一個進程開新視窗</li>
-              <li>視窗顯示前就塗好底色，深色模式開檔不閃白</li>
+              <li>啟動到視窗出現約 <strong>120 ms</strong>（開機首次啟動可能較慢）</li>
+              <li>已在執行時，開新檔更快</li>
+              <li>深色模式開檔不閃白</li>
             </ul>
           </div>
           <figure class="demo">
@@ -186,12 +186,11 @@
           <div class="show-text">
             <div class="eyebrow"><span class="num">02</span>剪貼簿圖片</div>
             <h3>截圖之後，Ctrl+V 就好</h3>
-            <p>在資料夾模式按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>，剪貼簿裡的圖片會自動存成 <code>modu-日期-時間.png</code> 放進資料夾，游標所在處同時插入 Markdown
-              圖片語法。不用再另存新檔、想檔名、找路徑。</p>
+            <p>按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>，剪貼簿圖片自動存進資料夾，並在游標處插入圖片語法。不用另存、想檔名、找路徑。</p>
             <ul class="ticks">
-              <li>截圖、從瀏覽器複製的圖片都能直接貼上</li>
-              <li>檔名重複時自動加上 <code>-2</code>，不會覆蓋舊檔</li>
-              <li>從檔案總管把圖片拖進編輯器，也會插入相對路徑</li>
+              <li>截圖、網頁圖片都能直接貼</li>
+              <li>檔名重複自動加 <code>-2</code>，不覆蓋</li>
+              <li>拖曳圖片進編輯器也行</li>
             </ul>
           </div>
           <figure class="demo">
@@ -213,11 +212,11 @@
           <div class="show-text">
             <div class="eyebrow"><span class="num">03</span>縮放檢視</div>
             <h3>圖表與圖片，自由放大拖曳</h3>
-            <p>在檢視模式點一下 Mermaid 圖表或圖片，就會開啟檢視框：滾輪縮放、拖曳移動，雙擊在放大與適合視窗之間切換。圖表以向量重繪，放到多大都清晰銳利。</p>
+            <p>點一下 Mermaid 圖表或圖片，即可滾輪縮放、拖曳移動。圖表以向量重繪，放多大都清晰。</p>
             <ul class="ticks">
-              <li>滾輪或觸控板縮放，以游標位置為中心</li>
-              <li><kbd>+</kbd> <kbd>-</kbd> 縮放、<kbd>0</kbd> 適合視窗、<kbd>1</kbd> 實際大小</li>
-              <li>在檔案樹點圖片，直接進入圖片瀏覽模式</li>
+              <li>以游標位置為中心縮放</li>
+              <li><kbd>+</kbd> <kbd>-</kbd> 縮放、<kbd>0</kbd> 適合視窗、<kbd>1</kbd> 原尺寸</li>
+              <li>檔案樹點圖片即可瀏覽</li>
             </ul>
           </div>
           <figure class="demo">
@@ -242,7 +241,7 @@
       <div class="wrap">
         <div class="eyebrow">更多功能</div>
         <h2 id="h-features">該有的都有，多的都沒有</h2>
-        <p class="sub">Modu 專心做好一件事：把 Markdown 文件安靜、清楚地呈現出來，並在你需要的時候讓你直接修改。</p>
+        <p class="sub">專心把 Markdown 安靜、清楚地呈現，需要時直接修改。</p>
         <div class="grid">
           <article class="card reveal">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -251,7 +250,7 @@
                 <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
               </svg></div>
             <h3>即時編輯</h3>
-            <p>就地渲染，游標所在處才顯示原始碼。標題、表格、程式碼區塊、圖表都維持排版好的樣子，點一下就能改。</p>
+            <p>就地渲染，只有游標處顯示原始碼，點一下就能改。</p>
           </article>
           <article class="card reveal">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -259,7 +258,7 @@
                 <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
               </svg></div>
             <h3>資料夾與檔案樹</h3>
-            <p>開整個資料夾，側欄切換文件。右鍵新建、重新命名、刪除，拖曳移動時<strong>自動更新所有相關連結</strong>。</p>
+            <p>側欄切換文件，移動檔案時<strong>自動更新相關連結</strong>。</p>
           </article>
           <article class="card reveal">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -269,7 +268,7 @@
                 <path d="M6.5 8v4.5a2 2 0 0 0 2 2h7.5V16" />
               </svg></div>
             <h3>Mermaid、KaTeX、語法高亮</h3>
-            <p>流程圖、數學公式（含 mhchem 化學式）、程式碼上色、表格、任務清單、腳註都能正確顯示。</p>
+            <p>流程圖、數學與化學式、程式碼上色、表格、任務清單、腳註。</p>
           </article>
           <article class="card reveal">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -278,7 +277,7 @@
                 <path d="m20 20-3.5-3.5" />
               </svg></div>
             <h3>搜尋與前往路徑</h3>
-            <p><kbd>Ctrl</kbd>+<kbd>F</kbd> 文件內搜尋、資料夾全文搜尋（支援正規表示式），<kbd>Ctrl</kbd>+<kbd>L</kbd> 直接輸入或貼上路徑開啟。</p>
+            <p><kbd>Ctrl</kbd>+<kbd>F</kbd> 搜尋、資料夾全文搜尋（支援 regex），<kbd>Ctrl</kbd>+<kbd>L</kbd> 貼上路徑直接開啟。</p>
           </article>
           <article class="card reveal">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -287,7 +286,7 @@
                 <path d="M14 3v6h6M9 14h6M9 17h4" />
               </svg></div>
             <h3>保留原始編碼與換行</h3>
-            <p>自動偵測 UTF-8、Big5 等編碼與 CRLF／LF 換行，存檔時原樣保留，老文件也不會變亂碼。</p>
+            <p>UTF-8、Big5 與 CRLF／LF 原樣保留，老文件不變亂碼。</p>
           </article>
           <article class="card reveal">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -296,7 +295,7 @@
                 <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
               </svg></div>
             <h3>外觀與語言</h3>
-            <p>深淺色主題、8 種強調色、App 縮放 50%–200%、自訂字型；介面支援繁中、简中、English、日本語、한국어、Deutsch、Français、Español。</p>
+            <p>深淺色主題、8 種強調色、介面縮放、自訂字型；支援繁中、English、日本語等 8 種語言。</p>
           </article>
         </div>
       </div>
@@ -306,27 +305,27 @@
       <div class="wrap reveal">
         <div class="eyebrow">四種模式</div>
         <h2 id="h-modes">讀的時候就只是讀</h2>
-        <p class="sub">預設以檢視模式開啟，編輯器在背景延遲載入，不拖慢首屏。想改字時一鍵切換，切換模式會保留復原紀錄與閱讀位置。</p>
+        <p class="sub">預設以檢視模式開啟，一鍵切換編輯，保留復原紀錄與閱讀位置。</p>
         <div class="modes">
           <div class="mode">
             <div class="k"><kbd>Ctrl</kbd>+<kbd>1</kbd></div>
             <h3>檢視</h3>
-            <p>純閱讀，啟動最快。點圖片或圖表可放大、拖曳。</p>
+            <p>純閱讀，啟動最快。</p>
           </div>
           <div class="mode">
             <div class="k"><kbd>Ctrl</kbd>+<kbd>2</kbd></div>
             <h3>即時編輯</h3>
-            <p>點一下段落就地編輯原始碼，離開即渲染。</p>
+            <p>點段落就地編輯，離開即渲染。</p>
           </div>
           <div class="mode">
             <div class="k"><kbd>Ctrl</kbd>+<kbd>3</kbd></div>
             <h3>原始碼</h3>
-            <p>純文字編輯，含語法上色、行號與清單接續。</p>
+            <p>純文字，含語法上色與行號。</p>
           </div>
           <div class="mode">
             <div class="k"><kbd>Ctrl</kbd>+<kbd>4</kbd></div>
             <h3>分割</h3>
-            <p>左原始碼、右預覽，捲動位置雙向同步。</p>
+            <p>左原始碼、右預覽，捲動同步。</p>
           </div>
         </div>
       </div>
@@ -336,8 +335,7 @@
       <div class="wrap reveal">
         <div class="eyebrow">為什麼快</div>
         <h2 id="h-speed">不自帶瀏覽器，所以輕</h2>
-        <p class="sub">Modu 以 Tauri 2 打造，使用系統內建的 WebView 顯示畫面，Markdown 由 Rust 後端（comrak）渲染——100 KB 的文件約 2 ms。不必像
-          Electron 應用程式那樣每次都啟動一整套 Chromium。</p>
+        <p class="sub">以 Tauri 2 打造，用系統內建 WebView 顯示、Rust 渲染 Markdown（100 KB 約 2 ms），不必像 Electron 每次啟動一整套 Chromium。</p>
         <table class="compare">
           <thead>
             <tr>
@@ -362,7 +360,7 @@
             </tr>
           </tbody>
         </table>
-        <p class="note">Modu 數據為 Windows 11 正式版實測；Electron 為同類應用程式的一般範圍，實際依機器與文件而異。</p>
+        <p class="note">Modu 為 Windows 11 實測；Electron 為同類應用一般範圍。</p>
       </div>
     </section>
 
@@ -381,21 +379,19 @@
           </details>
           <details>
             <summary>怎麼把 Modu 設成 .md 的預設開啟程式？</summary>
-            <p>安裝程式會自動註冊 <code>.md</code> 與 <code>.markdown</code> 的檔案關聯。若 Windows 仍以其他程式開啟，在 .md 檔上按右鍵
-              →「開啟檔案」→「選擇其他應用程式」，選 Modu 並勾選「一律使用此應用程式」。</p>
+            <p>安裝時會自動註冊 <code>.md</code> 與 <code>.markdown</code>。若仍由其他程式開啟，右鍵 →「開啟檔案」→「選擇其他應用程式」，選 Modu 並勾選「一律使用此應用程式」。</p>
           </details>
           <details>
             <summary>Modu 會改動我的檔案編碼或換行嗎？</summary>
-            <p>不會。Modu 會偵測並保留原檔的編碼（UTF-8、含 BOM 的 UTF-8、Big5 等）與換行字元（CRLF／LF），存檔後位元組與原本的格式一致。</p>
+            <p>不會。編碼（UTF-8、BOM、Big5 等）與換行（CRLF／LF）都原樣保留。</p>
           </details>
           <details>
             <summary>Modu 需要網路或帳號嗎？</summary>
-            <p>不需要。Modu 是離線的桌面 App，文件只存在你的電腦上，不需要註冊帳號。只有檢查更新與顯示文件中的網路圖片時才會連網。</p>
+            <p>不需要。文件只存在你的電腦，免註冊；只有檢查更新與載入網路圖片時才連網。</p>
           </details>
           <details>
             <summary>Modu 和其他 Markdown 編輯器有什麼不同？</summary>
-            <p>Modu 以「開啟速度」與「安靜閱讀」為優先：採用 Tauri 與系統內建 WebView，不自帶瀏覽器核心，執行檔約 10 MB，雙擊 .md 約 0.12
-              秒就看到渲染好的內容；預設是檢視模式，需要時再切換到即時編輯或原始碼。</p>
+            <p>更快、更安靜：執行檔約 10 MB，雙擊 .md 約 0.12 秒開啟；預設純閱讀，需要時再切換編輯。</p>
           </details>
         </div>
       </div>
@@ -403,15 +399,14 @@
 
     <div class="dl" id="download">
       <h2>現在就試試 Modu 默讀</h2>
-      <p class="sub">下載安裝程式，裝好後雙擊任何 .md 檔就能開始讀。之後的新版本會自動更新。</p>
-      <a class="btn btn-primary" href="https://github.com/ModuMD/modu-release/releases/latest">
+      <p class="sub">裝好後雙擊任何 .md 即可開讀，新版自動更新。</p>
+      <a class="btn btn-primary" data-dl href="https://github.com/ModuMD/modu-release/releases/latest">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z" />
         </svg>
         下載 Windows 版
       </a>
-      <p class="small">推薦下載 <code>Modu_x.y.z_x64-setup.exe</code>（會自動更新）；免安裝版 <code>modu.exe</code> 需要系統已有 Microsoft
-        Edge WebView2。</p>
+      <p class="small">推薦 <code>Modu_x.y.z_x64-setup.exe</code>（自動更新）；免安裝版 <code>modu.exe</code> 需已安裝 WebView2。</p>
     </div>
   </main>
 
@@ -466,6 +461,7 @@
       }
     })();
   </script>
+<script src="assets/download.js" defer></script>
 </body>
 
 </html>
