@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Modu 默讀｜極簡、秒開的 Markdown 閱讀器與編輯器（Windows）</title>
+  <meta name="description"
+    content="Modu 默讀是極簡的 Markdown 閱讀與編輯器：雙擊 .md 約 0.12 秒開啟、執行檔只有 10 MB。支援即時編輯、分割預覽、Mermaid、KaTeX 數學、資料夾檔案樹與全文搜尋，保留 Big5 編碼。">
+  <link rel="canonical" href="https://modumd.github.io/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://modumd.github.io/">
+  <link rel="alternate" hreflang="en" href="https://modumd.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://modumd.github.io/en/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Modu 默讀">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://modumd.github.io/">
+  <meta property="og:title" content="Modu 默讀｜極簡、秒開的 Markdown 閱讀器與編輯器">
+  <meta property="og:description" content="讀時無聲，寫時無擾。雙擊 .md 約 0.12 秒開啟，快得像記事本。">
+  <meta property="og:image" content="https://modumd.github.io/assets/og-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Modu 默讀：極簡 Markdown 閱讀與編輯器">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="image" href="assets/shot-zh-light-1280.webp" type="image/webp"
+    media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="assets/site.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://modumd.github.io/#website",
+      "url": "https://modumd.github.io/",
+      "name": "Modu 默讀",
+      "alternateName": "Modu",
+      "inLanguage": "zh-Hant-TW"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://modumd.github.io/#app",
+      "name": "Modu 默讀",
+      "alternateName": "Modu",
+      "description": "極簡 Markdown 閱讀與編輯器。雙擊 .md 約 0.12 秒開啟，支援即時編輯、分割預覽、Mermaid、KaTeX 數學與資料夾全文搜尋。",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Markdown 編輯器",
+      "operatingSystem": "Windows 10, Windows 11",
+      "softwareVersion": "0.2.0",
+      "fileSize": "10MB",
+      "inLanguage": ["en", "zh-Hant", "zh-Hans", "ja", "ko", "de", "fr", "es"],
+      "url": "https://modumd.github.io/",
+      "downloadUrl": "https://github.com/ModuMD/modu-release/releases/latest",
+      "image": "https://modumd.github.io/assets/icon-512.png",
+      "screenshot": "https://modumd.github.io/assets/shot-zh-light.webp",
+      "featureList": "檢視、即時編輯、原始碼、分割四種模式; Mermaid 圖表; KaTeX 數學公式; 程式碼語法高亮; 資料夾檔案樹與全文搜尋; 移動檔案自動更新連結; 貼上圖片自動存檔; 保留原檔編碼（含 Big5）與換行; 深淺色主題; 8 種介面語言; 自動更新",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Modu 默讀要付費嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不用。Modu 可免費下載使用。" } },
+        { "@type": "Question", "name": "支援哪些作業系統？",
+          "acceptedAnswer": { "@type": "Answer", "text": "目前提供 Windows 10／11 版本；macOS 版開發中。" } },
+        { "@type": "Question", "name": "怎麼把 Modu 設成 .md 的預設開啟程式？",
+          "acceptedAnswer": { "@type": "Answer", "text": "安裝程式會自動註冊 .md 與 .markdown 的檔案關聯。若 Windows 仍以其他程式開啟，在 .md 檔上按右鍵 →「開啟檔案」→「選擇其他應用程式」，選 Modu 並勾選「一律使用此應用程式」。" } },
+        { "@type": "Question", "name": "Modu 會改動我的檔案編碼或換行嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不會。Modu 會偵測並保留原檔的編碼（UTF-8、含 BOM 的 UTF-8、Big5 等）與換行字元（CRLF／LF），存檔後位元組與原本的格式一致。" } },
+        { "@type": "Question", "name": "Modu 需要網路或帳號嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不需要。Modu 是離線的桌面 App，文件只存在你的電腦上，不需要註冊帳號。只有檢查更新與顯示文件中的網路圖片時才會連網。" } },
+        { "@type": "Question", "name": "Modu 和其他 Markdown 編輯器有什麼不同？",
+          "acceptedAnswer": { "@type": "Answer", "text": "Modu 以「開啟速度」與「安靜閱讀」為優先：採用 Tauri 與系統內建 WebView，不自帶瀏覽器核心，執行檔約 10 MB，雙擊 .md 約 0.12 秒就看到渲染好的內容；預設是檢視模式，需要時再切換到即時編輯或原始碼。" } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Modu 默讀 首頁">
+        <img src="assets/logo-96.png" width="30" height="30" alt="">
+        Modu <small>默讀</small>
+      </a>
+      <nav class="nav" aria-label="主要導覽">
+        <a href="#highlights">亮點</a>
+        <a href="#features">功能</a>
+        <a href="#modes">四種模式</a>
+        <a href="#speed">為什麼快</a>
+        <a href="#faq">常見問題</a>
+      </nav>
+      <a class="lang" href="en/" hreflang="en" lang="en">English</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/ModuMD/modu-release/releases/latest">下載</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="wrap">
+        <img class="logo" src="assets/icon-192.png" width="84" height="84" alt="Modu 默讀 App 圖示">
+        <h1>Modu <span class="zh">默讀</span><br>極簡 Markdown 閱讀器與編輯器</h1>
+        <p class="tagline">讀時無聲，寫時無擾。</p>
+        <p class="lead">設為 .md 預設程式後，雙擊檔案約 <strong>0.12 秒</strong>就看到渲染好的內容，快得像記事本。需要改字時，切到即時編輯就好。</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/ModuMD/modu-release/releases/latest">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z" />
+            </svg>
+            免費下載 Windows 版
+          </a>
+          <a class="btn btn-ghost" href="#highlights">看看實際操作</a>
+        </div>
+        <p class="meta"><span>v0.2.0</span><span>Windows 10／11</span><span>約 10 MB</span><span>8 種介面語言</span></p>
+      </div>
+      <div class="shot">
+        <figure>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" type="image/webp"
+              srcset="assets/shot-zh-dark-1280.webp 1280w, assets/shot-zh-dark.webp 2560w"
+              sizes="(max-width: 1080px) 100vw, 1032px">
+            <source type="image/webp" srcset="assets/shot-zh-light-1280.webp 1280w, assets/shot-zh-light.webp 2560w"
+              sizes="(max-width: 1080px) 100vw, 1032px">
+            <img src="assets/shot-zh-light-1280.webp" width="1280" height="800" fetchpriority="high"
+              alt="Modu 默讀的資料夾模式：左側為檔案樹，右側以檢視模式顯示渲染後的 Markdown 文件，右上角可切換檢視、即時、原始碼、分割四種模式">
+          </picture>
+        </figure>
+      </div>
+      <div class="wrap">
+        <div class="stats reveal" role="list">
+          <div class="stat" role="listitem"><b data-to="120">~120 ms</b><span>雙擊到看見內容</span></div>
+          <div class="stat" role="listitem"><b data-to="10">10 MB</b><span>執行檔大小</span></div>
+          <div class="stat" role="listitem"><b data-to="4">4 種</b><span>檢視／編輯模式</span></div>
+          <div class="stat" role="listitem"><b data-to="8">8 種</b><span>介面語言</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="highlights" aria-labelledby="h-highlights">
+      <div class="wrap">
+        <div class="eyebrow">亮點</div>
+        <h2 id="h-highlights">開、貼、看，都不用等</h2>
+        <p class="sub">三件每天都會做的小事，Modu 讓它們快到感覺不到。以下都是 Modu 實際操作的錄影。</p>
+        <div class="show reveal" id="speed-demo">
+          <div class="show-text">
+            <div class="eyebrow"><span class="num">01</span>啟動速度</div>
+            <h3>雙擊 .md，0.12 秒就看到內容</h3>
+            <p>Modu 不自帶瀏覽器核心，由 Rust 直接讀檔、渲染；首屏只做「讀檔＋顯示」這一件事，Mermaid 與編輯器都等畫面出來後才在背景載入。設為 .md 預設程式之後，開文件就像開記事本。</p>
+            <ul class="ticks">
+              <li>冷啟動到視窗出現約 <strong>120 ms</strong>（Windows 11 實測）</li>
+              <li>Modu 已在執行時，再開一份直接在同一個進程開新視窗</li>
+              <li>視窗顯示前就塗好底色，深色模式開檔不閃白</li>
+            </ul>
+          </div>
+          <figure class="demo">
+            <div class="demo-frame">
+              <img src="assets/demo/startup-zh.webp" data-poster="assets/demo/startup-zh-poster.webp" width="1080"
+                height="675" loading="lazy" decoding="async" alt="在檔案總管雙擊 README.md，Modu 視窗在 0.12 秒內出現並顯示渲染好的文件">
+              <button class="demo-toggle" type="button" aria-pressed="false" aria-label="暫停動畫" data-pause="暫停動畫"
+                data-play="播放動畫"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="7" y="5" width="3.5" height="14" rx="1" />
+                  <rect x="13.5" y="5" width="3.5" height="14" rx="1" />
+                </svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" />
+                </svg></button>
+            </div>
+            <figcaption>在檔案總管雙擊 README.md → Modu 立即開啟</figcaption>
+          </figure>
+        </div>
+        <div class="show reveal" id="paste-demo">
+          <div class="show-text">
+            <div class="eyebrow"><span class="num">02</span>剪貼簿圖片</div>
+            <h3>截圖之後，Ctrl+V 就好</h3>
+            <p>在資料夾模式按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>，剪貼簿裡的圖片會自動存成 <code>modu-日期-時間.png</code> 放進資料夾，游標所在處同時插入 Markdown
+              圖片語法。不用再另存新檔、想檔名、找路徑。</p>
+            <ul class="ticks">
+              <li>截圖、從瀏覽器複製的圖片都能直接貼上</li>
+              <li>檔名重複時自動加上 <code>-2</code>，不會覆蓋舊檔</li>
+              <li>從檔案總管把圖片拖進編輯器，也會插入相對路徑</li>
+            </ul>
+          </div>
+          <figure class="demo">
+            <div class="demo-frame">
+              <img src="assets/demo/paste-zh.webp" data-poster="assets/demo/paste-zh-poster.webp" width="1080"
+                height="675" loading="lazy" decoding="async" alt="在即時編輯模式中截圖後按 Ctrl+V，圖片自動存進資料夾、出現在檔案樹，並插入文件中顯示">
+              <button class="demo-toggle" type="button" aria-pressed="false" aria-label="暫停動畫" data-pause="暫停動畫"
+                data-play="播放動畫"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="7" y="5" width="3.5" height="14" rx="1" />
+                  <rect x="13.5" y="5" width="3.5" height="14" rx="1" />
+                </svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" />
+                </svg></button>
+            </div>
+            <figcaption>截圖 → Ctrl+V → 圖片存檔並插入文件</figcaption>
+          </figure>
+        </div>
+        <div class="show reveal" id="zoom-demo">
+          <div class="show-text">
+            <div class="eyebrow"><span class="num">03</span>縮放檢視</div>
+            <h3>圖表與圖片，自由放大拖曳</h3>
+            <p>在檢視模式點一下 Mermaid 圖表或圖片，就會開啟檢視框：滾輪縮放、拖曳移動，雙擊在放大與適合視窗之間切換。圖表以向量重繪，放到多大都清晰銳利。</p>
+            <ul class="ticks">
+              <li>滾輪或觸控板縮放，以游標位置為中心</li>
+              <li><kbd>+</kbd> <kbd>-</kbd> 縮放、<kbd>0</kbd> 適合視窗、<kbd>1</kbd> 實際大小</li>
+              <li>在檔案樹點圖片，直接進入圖片瀏覽模式</li>
+            </ul>
+          </div>
+          <figure class="demo">
+            <div class="demo-frame">
+              <img src="assets/demo/zoom-zh.webp" data-poster="assets/demo/zoom-zh-poster.webp" width="1080"
+                height="675" loading="lazy" decoding="async" alt="點一下 Mermaid 流程圖開啟檢視框，用滾輪放大、拖曳移動，再點開文件中的截圖放大查看細節">
+              <button class="demo-toggle" type="button" aria-pressed="false" aria-label="暫停動畫" data-pause="暫停動畫"
+                data-play="播放動畫"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="7" y="5" width="3.5" height="14" rx="1" />
+                  <rect x="13.5" y="5" width="3.5" height="14" rx="1" />
+                </svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" />
+                </svg></button>
+            </div>
+            <figcaption>點圖表 → 滾輪縮放 → 拖曳移動</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="h-features">
+      <div class="wrap">
+        <div class="eyebrow">更多功能</div>
+        <h2 id="h-features">該有的都有，多的都沒有</h2>
+        <p class="sub">Modu 專心做好一件事：把 Markdown 文件安靜、清楚地呈現出來，並在你需要的時候讓你直接修改。</p>
+        <div class="grid">
+          <article class="card reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+              </svg></div>
+            <h3>即時編輯</h3>
+            <p>就地渲染，游標所在處才顯示原始碼。標題、表格、程式碼區塊、圖表都維持排版好的樣子，點一下就能改。</p>
+          </article>
+          <article class="card reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              </svg></div>
+            <h3>資料夾與檔案樹</h3>
+            <p>開整個資料夾，側欄切換文件。右鍵新建、重新命名、刪除，拖曳移動時<strong>自動更新所有相關連結</strong>。</p>
+          </article>
+          <article class="card reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="5" rx="1" />
+                <rect x="14" y="16" width="7" height="5" rx="1" />
+                <path d="M6.5 8v4.5a2 2 0 0 0 2 2h7.5V16" />
+              </svg></div>
+            <h3>Mermaid、KaTeX、語法高亮</h3>
+            <p>流程圖、數學公式（含 mhchem 化學式）、程式碼上色、表格、任務清單、腳註都能正確顯示。</p>
+          </article>
+          <article class="card reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg></div>
+            <h3>搜尋與前往路徑</h3>
+            <p><kbd>Ctrl</kbd>+<kbd>F</kbd> 文件內搜尋、資料夾全文搜尋（支援正規表示式），<kbd>Ctrl</kbd>+<kbd>L</kbd> 直接輸入或貼上路徑開啟。</p>
+          </article>
+          <article class="card reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+                <path d="M14 3v6h6M9 14h6M9 17h4" />
+              </svg></div>
+            <h3>保留原始編碼與換行</h3>
+            <p>自動偵測 UTF-8、Big5 等編碼與 CRLF／LF 換行，存檔時原樣保留，老文件也不會變亂碼。</p>
+          </article>
+          <article class="card reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+              </svg></div>
+            <h3>外觀與語言</h3>
+            <p>深淺色主題、8 種強調色、App 縮放 50%–200%、自訂字型；介面支援繁中、简中、English、日本語、한국어、Deutsch、Français、Español。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="modes" aria-labelledby="h-modes">
+      <div class="wrap reveal">
+        <div class="eyebrow">四種模式</div>
+        <h2 id="h-modes">讀的時候就只是讀</h2>
+        <p class="sub">預設以檢視模式開啟，編輯器在背景延遲載入，不拖慢首屏。想改字時一鍵切換，切換模式會保留復原紀錄與閱讀位置。</p>
+        <div class="modes">
+          <div class="mode">
+            <div class="k"><kbd>Ctrl</kbd>+<kbd>1</kbd></div>
+            <h3>檢視</h3>
+            <p>純閱讀，啟動最快。點圖片或圖表可放大、拖曳。</p>
+          </div>
+          <div class="mode">
+            <div class="k"><kbd>Ctrl</kbd>+<kbd>2</kbd></div>
+            <h3>即時編輯</h3>
+            <p>點一下段落就地編輯原始碼，離開即渲染。</p>
+          </div>
+          <div class="mode">
+            <div class="k"><kbd>Ctrl</kbd>+<kbd>3</kbd></div>
+            <h3>原始碼</h3>
+            <p>純文字編輯，含語法上色、行號與清單接續。</p>
+          </div>
+          <div class="mode">
+            <div class="k"><kbd>Ctrl</kbd>+<kbd>4</kbd></div>
+            <h3>分割</h3>
+            <p>左原始碼、右預覽，捲動位置雙向同步。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="speed" aria-labelledby="h-speed">
+      <div class="wrap reveal">
+        <div class="eyebrow">為什麼快</div>
+        <h2 id="h-speed">不自帶瀏覽器，所以輕</h2>
+        <p class="sub">Modu 以 Tauri 2 打造，使用系統內建的 WebView 顯示畫面，Markdown 由 Rust 後端（comrak）渲染——100 KB 的文件約 2 ms。不必像
+          Electron 應用程式那樣每次都啟動一整套 Chromium。</p>
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">雙擊到看見內容</th>
+              <th scope="col">安裝大小</th>
+              <th scope="col">技術</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="us">
+              <th scope="row">Modu 默讀</th>
+              <td>約 0.12 秒</td>
+              <td>約 10 MB</td>
+              <td>Tauri 2＋系統 WebView＋Rust</td>
+            </tr>
+            <tr>
+              <th scope="row">一般 Electron 編輯器</th>
+              <td>0.8–1.5 秒</td>
+              <td>150 MB 以上</td>
+              <td>自帶 Chromium＋Node.js</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">Modu 數據為 Windows 11 正式版實測；Electron 為同類應用程式的一般範圍，實際依機器與文件而異。</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="h-faq">
+      <div class="wrap reveal">
+        <div class="eyebrow">常見問題</div>
+        <h2 id="h-faq">常見問題</h2>
+        <div class="faq">
+          <details open>
+            <summary>Modu 默讀要付費嗎？</summary>
+            <p>不用。Modu 可免費下載使用。</p>
+          </details>
+          <details>
+            <summary>支援哪些作業系統？</summary>
+            <p>目前提供 Windows 10／11 版本；macOS 版開發中。</p>
+          </details>
+          <details>
+            <summary>怎麼把 Modu 設成 .md 的預設開啟程式？</summary>
+            <p>安裝程式會自動註冊 <code>.md</code> 與 <code>.markdown</code> 的檔案關聯。若 Windows 仍以其他程式開啟，在 .md 檔上按右鍵
+              →「開啟檔案」→「選擇其他應用程式」，選 Modu 並勾選「一律使用此應用程式」。</p>
+          </details>
+          <details>
+            <summary>Modu 會改動我的檔案編碼或換行嗎？</summary>
+            <p>不會。Modu 會偵測並保留原檔的編碼（UTF-8、含 BOM 的 UTF-8、Big5 等）與換行字元（CRLF／LF），存檔後位元組與原本的格式一致。</p>
+          </details>
+          <details>
+            <summary>Modu 需要網路或帳號嗎？</summary>
+            <p>不需要。Modu 是離線的桌面 App，文件只存在你的電腦上，不需要註冊帳號。只有檢查更新與顯示文件中的網路圖片時才會連網。</p>
+          </details>
+          <details>
+            <summary>Modu 和其他 Markdown 編輯器有什麼不同？</summary>
+            <p>Modu 以「開啟速度」與「安靜閱讀」為優先：採用 Tauri 與系統內建 WebView，不自帶瀏覽器核心，執行檔約 10 MB，雙擊 .md 約 0.12
+              秒就看到渲染好的內容；預設是檢視模式，需要時再切換到即時編輯或原始碼。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <div class="dl" id="download">
+      <h2>現在就試試 Modu 默讀</h2>
+      <p class="sub">下載安裝程式，裝好後雙擊任何 .md 檔就能開始讀。之後的新版本會自動更新。</p>
+      <a class="btn btn-primary" href="https://github.com/ModuMD/modu-release/releases/latest">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z" />
+        </svg>
+        下載 Windows 版
+      </a>
+      <p class="small">推薦下載 <code>Modu_x.y.z_x64-setup.exe</code>（會自動更新）；免安裝版 <code>modu.exe</code> 需要系統已有 Microsoft
+        Edge WebView2。</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Modu 默讀</span>
+      <nav aria-label="頁尾連結">
+        <a href="https://github.com/ModuMD/modu-release/releases">所有版本</a>
+        <a href="https://github.com/ModuMD">GitHub</a>
+        <a href="en/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var d = document, h = d.getElementById('top');
+      function f() { h.classList.toggle('scrolled', scrollY > 8); }
+      addEventListener('scroll', f, { passive: true }); f();
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // demo animations: pause button swaps the animated image for its still frame
+      d.querySelectorAll('.demo-frame').forEach(function (fr) {
+        var img = fr.querySelector('img'), b = fr.querySelector('.demo-toggle'), anim = img.getAttribute('src');
+        function set(paused) {
+          img.src = paused ? img.dataset.poster : anim;
+          b.setAttribute('aria-pressed', paused); b.setAttribute('aria-label', paused ? b.dataset.play : b.dataset.pause);
+          fr.classList.toggle('paused', paused);
+        }
+        b.addEventListener('click', function () { set(!fr.classList.contains('paused')); });
+        if (still) set(true);
+      });
+      if (still || !('IntersectionObserver' in window)) return;
+      // only what is still below the fold animates in; anything already on screen stays put
+      d.querySelectorAll('.reveal').forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); });
+      d.documentElement.classList.add('js-reveal');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in'); io.unobserve(e.target);
+          e.target.querySelectorAll('[data-to]').forEach(count);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      d.querySelectorAll('.reveal:not(.in)').forEach(function (el) { io.observe(el); });
+      // stats count up once they scroll into view (the final text is already in the HTML)
+      function count(el) {
+        var to = +el.dataset.to, txt = el.textContent, t0 = performance.now();
+        (function step(t) {
+          var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = txt.replace(String(to), String(Math.round(to * e)));
+          if (k < 1) requestAnimationFrame(step); else el.textContent = txt;
+        })(t0);
+      }
+    })();
+  </script>
+</body>
+
+</html>

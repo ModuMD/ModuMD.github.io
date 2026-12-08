@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://modumd.github.io/sitemap.xml

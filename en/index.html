@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modu — A Fast, Minimal Markdown Viewer &amp; Editor for Windows</title>
+<meta name="description" content="Modu is a minimal Markdown reader and editor that opens a .md file in about 0.12 s from a 10 MB app. Live editing, split preview, Mermaid, KaTeX math, folder tree and full-text search. Keeps your file's encoding and line endings.">
+<link rel="canonical" href="https://modumd.github.io/en/">
+<link rel="alternate" hreflang="zh-Hant" href="https://modumd.github.io/">
+<link rel="alternate" hreflang="en" href="https://modumd.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://modumd.github.io/en/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Modu">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:url" content="https://modumd.github.io/en/">
+<meta property="og:title" content="Modu — A Fast, Minimal Markdown Viewer &amp; Editor">
+<meta property="og:description" content="Silent as you read, undisturbed as you write. Double-click a .md file and see it rendered in about 0.12 s.">
+<meta property="og:image" content="https://modumd.github.io/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Modu: a minimal Markdown viewer and editor">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" as="image" href="../assets/shot-en-light-1280.webp" type="image/webp" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="../assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://modumd.github.io/en/#website",
+      "url": "https://modumd.github.io/en/",
+      "name": "Modu",
+      "alternateName": "Modu 默讀",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://modumd.github.io/#app",
+      "name": "Modu",
+      "alternateName": "Modu 默讀",
+      "description": "A minimal Markdown viewer and editor. Opens a .md file in about 0.12 s, with live editing, split preview, Mermaid, KaTeX math and full-text folder search.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Markdown editor",
+      "operatingSystem": "Windows 10, Windows 11",
+      "softwareVersion": "0.2.0",
+      "fileSize": "10MB",
+      "inLanguage": ["en", "zh-Hant", "zh-Hans", "ja", "ko", "de", "fr", "es"],
+      "url": "https://modumd.github.io/en/",
+      "downloadUrl": "https://github.com/ModuMD/modu-release/releases/latest",
+      "image": "https://modumd.github.io/assets/icon-512.png",
+      "screenshot": "https://modumd.github.io/assets/shot-en-light.webp",
+      "featureList": "Preview, live edit, source and split modes; Mermaid diagrams; KaTeX math; syntax highlighting; folder tree and full-text search; links updated automatically when files move; pasted images saved automatically; keeps original encoding (incl. Big5) and line endings; light and dark themes; 8 interface languages; automatic updates",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is Modu free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Modu is free to download and use." } },
+        { "@type": "Question", "name": "Which operating systems does Modu support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Modu is available for Windows 10 and 11 today. A macOS version is in development." } },
+        { "@type": "Question", "name": "How do I make Modu the default app for .md files?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The installer registers .md and .markdown automatically. If Windows still opens them with another app, right-click a .md file, choose Open with → Choose another app, pick Modu and tick Always use this app." } },
+        { "@type": "Question", "name": "Will Modu change my file's encoding or line endings?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Modu detects and keeps the original encoding (UTF-8, UTF-8 with BOM, Big5 and others) and line endings (CRLF or LF), so saved files keep their original format byte for byte." } },
+        { "@type": "Question", "name": "Does Modu need an internet connection or an account?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Modu is an offline desktop app; your documents stay on your computer and there is no sign-up. It only goes online to check for updates and to show web images that a document links to." } },
+        { "@type": "Question", "name": "How is Modu different from other Markdown editors?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Modu puts opening speed and quiet reading first. It is built with Tauri and the system WebView instead of bundling a browser engine, so the app is about 10 MB and a double-clicked .md file appears rendered in about 0.12 s. It opens in preview mode, and you switch to live edit or source only when you need to." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Modu home">
+      <img src="../assets/logo-96.png" width="30" height="30" alt="">
+      Modu <small lang="zh-Hant">默讀</small>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#highlights">Highlights</a>
+      <a href="#features">Features</a>
+      <a href="#modes">Modes</a>
+      <a href="#speed">Why it's fast</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="lang" href="../" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+    <a class="btn btn-primary btn-sm" href="https://github.com/ModuMD/modu-release/releases/latest">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <img class="logo" src="../assets/icon-192.png" width="84" height="84" alt="Modu app icon">
+      <h1>Modu<br>The minimal Markdown viewer &amp; editor</h1>
+      <p class="tagline" style="letter-spacing:.02em">Silent as you read, undisturbed as you write.</p>
+      <p class="lead">Make it your default app for .md files and a double-click shows the rendered document in about <strong>0.12 seconds</strong> — as fast as Notepad. When you want to change something, switch to live edit.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/ModuMD/modu-release/releases/latest">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z"/></svg>
+          Download for Windows — free
+        </a>
+        <a class="btn btn-ghost" href="#highlights">See it in action</a>
+      </div>
+      <p class="meta"><span>v0.2.0</span><span>Windows 10 / 11</span><span>~10 MB</span><span>8 languages</span></p>
+    </div>
+    <div class="shot">
+      <figure>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../assets/shot-en-dark-1280.webp 1280w, ../assets/shot-en-dark.webp 2560w" sizes="(max-width: 1080px) 100vw, 1032px">
+          <source type="image/webp" srcset="../assets/shot-en-light-1280.webp 1280w, ../assets/shot-en-light.webp 2560w" sizes="(max-width: 1080px) 100vw, 1032px">
+          <img src="../assets/shot-en-light-1280.webp" width="1280" height="800" fetchpriority="high" alt="Modu in folder mode: a file tree on the left and a rendered Markdown document on the right, with Preview, Live, Source and Split mode buttons at the top">
+        </picture>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="stats reveal" role="list">
+        <div class="stat" role="listitem"><b data-to="120">~120 ms</b><span>double-click to rendered page</span></div>
+        <div class="stat" role="listitem"><b data-to="10">10 MB</b><span>app size</span></div>
+        <div class="stat" role="listitem"><b data-to="4">4</b><span>view &amp; edit modes</span></div>
+        <div class="stat" role="listitem"><b data-to="8">8</b><span>interface languages</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="highlights" aria-labelledby="h-highlights">
+    <div class="wrap">
+      <div class="eyebrow">Highlights</div>
+      <h2 id="h-highlights">Open, paste, look — no waiting</h2>
+      <p class="sub">Three things you do every day, made fast enough that you stop noticing them. Every clip below is a recording of Modu itself.</p>
+      <div class="show reveal" id="speed-demo">
+        <div class="show-text">
+          <div class="eyebrow"><span class="num">01</span>Startup speed</div>
+          <h3>Double-click a .md, see it in 0.12 s</h3>
+          <p>Modu doesn't ship a browser engine. Rust reads and renders the file, and the first screen does only that; Mermaid and the editor load in the background once the page is up. Make it your default for .md files and documents open like Notepad.</p>
+          <ul class="ticks"><li>Cold start to window in about <strong>120 ms</strong> (measured on Windows 11)</li><li>With Modu already running, the next file opens in the same process</li><li>Windows are painted before they show — no white flash in dark mode</li></ul>
+        </div>
+        <figure class="demo">
+          <div class="demo-frame">
+            <img src="../assets/demo/startup-en.webp" data-poster="../assets/demo/startup-en-poster.webp" width="1080" height="675" loading="lazy" decoding="async" alt="Double-clicking README.md in File Explorer; the Modu window appears within 0.12 seconds showing the rendered document">
+            <button class="demo-toggle" type="button" aria-pressed="false" aria-label="Pause animation" data-pause="Pause animation" data-play="Play animation"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
+          </div>
+          <figcaption>Double-click README.md in Explorer → Modu opens instantly</figcaption>
+        </figure>
+      </div>
+      <div class="show reveal" id="paste-demo">
+        <div class="show-text">
+          <div class="eyebrow"><span class="num">02</span>Clipboard images</div>
+          <h3>Take a screenshot, press Ctrl+V</h3>
+          <p>In folder mode, press <kbd>Ctrl</kbd>+<kbd>V</kbd> and the image on the clipboard is saved into the folder as <code>modu-date-time.png</code>, with the Markdown image syntax inserted at the cursor. No Save As, no naming, no hunting for paths.</p>
+          <ul class="ticks"><li>Screenshots and images copied from a browser both work</li><li>Name taken? Modu adds <code>-2</code> instead of overwriting</li><li>Drag an image from Explorer into the editor to insert a relative link</li></ul>
+        </div>
+        <figure class="demo">
+          <div class="demo-frame">
+            <img src="../assets/demo/paste-en.webp" data-poster="../assets/demo/paste-en-poster.webp" width="1080" height="675" loading="lazy" decoding="async" alt="In live edit mode, a screenshot is pasted with Ctrl+V; the image is saved into the folder, appears in the file tree and shows in the document">
+            <button class="demo-toggle" type="button" aria-pressed="false" aria-label="Pause animation" data-pause="Pause animation" data-play="Play animation"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
+          </div>
+          <figcaption>Screenshot → Ctrl+V → image saved and inserted</figcaption>
+        </figure>
+      </div>
+      <div class="show reveal" id="zoom-demo">
+        <div class="show-text">
+          <div class="eyebrow"><span class="num">03</span>Zoom & pan</div>
+          <h3>Zoom into any diagram or image</h3>
+          <p>In preview mode, click a Mermaid diagram or an image to open the viewer: scroll to zoom, drag to pan, and double-click to switch between zoomed in and fit to window. Diagrams are redrawn as vectors, so they stay sharp at any size.</p>
+          <ul class="ticks"><li>Wheel or trackpad zoom, centred on the pointer</li><li><kbd>+</kbd> <kbd>-</kbd> to zoom, <kbd>0</kbd> to fit, <kbd>1</kbd> for actual size</li><li>Click an image in the file tree to browse images full-window</li></ul>
+        </div>
+        <figure class="demo">
+          <div class="demo-frame">
+            <img src="../assets/demo/zoom-en.webp" data-poster="../assets/demo/zoom-en-poster.webp" width="1080" height="675" loading="lazy" decoding="async" alt="Clicking a Mermaid flowchart opens the viewer; it is zoomed with the mouse wheel and dragged, then a screenshot in the document is opened and zoomed to show detail">
+            <button class="demo-toggle" type="button" aria-pressed="false" aria-label="Pause animation" data-pause="Pause animation" data-play="Play animation"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
+          </div>
+          <figcaption>Click a diagram → scroll to zoom → drag to pan</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="h-features">
+    <div class="wrap">
+      <div class="eyebrow">More features</div>
+      <h2 id="h-features">Everything you need, nothing you don't</h2>
+      <p class="sub">Modu does one thing well: it shows your Markdown quietly and clearly, and lets you edit it in place when you need to.</p>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+          <h3>Live editing</h3>
+          <p>Edit in the rendered page: only the spot under your cursor shows its Markdown. Headings, tables, code blocks and diagrams stay laid out until you click into them.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <h3>Folders &amp; file tree</h3>
+          <p>Open a whole folder and switch documents from the sidebar. Create, rename, delete, and drag to move — <strong>links to moved files are updated for you</strong>.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="16" width="7" height="5" rx="1"/><path d="M6.5 8v4.5a2 2 0 0 0 2 2h7.5V16"/></svg></div>
+          <h3>Mermaid, KaTeX, highlighting</h3>
+          <p>Diagrams, math (including mhchem chemistry), syntax-highlighted code, tables, task lists and footnotes.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <h3>Search &amp; go to path</h3>
+          <p><kbd>Ctrl</kbd>+<kbd>F</kbd> finds in the document; folder search covers every file, with regex. <kbd>Ctrl</kbd>+<kbd>L</kbd> opens any typed or pasted path.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg></div>
+          <h3>Keeps encoding &amp; line endings</h3>
+          <p>Detects UTF-8, Big5 and more, plus CRLF or LF, and saves files the way they came — no mojibake in old documents.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3>Looks &amp; languages</h3>
+          <p>Light and dark themes, 8 accent colors, 50–200% app zoom and your own fonts; the interface speaks English, 繁體中文, 简体中文, 日本語, 한국어, Deutsch, Français and Español.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="modes" aria-labelledby="h-modes">
+    <div class="wrap reveal">
+      <div class="eyebrow">Four modes</div>
+      <h2 id="h-modes">When you read, you just read</h2>
+      <p class="sub">Documents open in preview mode and the editor loads in the background, so it never slows the first paint. Switching modes keeps your undo history and reading position.</p>
+      <div class="modes">
+        <div class="mode"><div class="k"><kbd>Ctrl</kbd>+<kbd>1</kbd></div><h3>Preview</h3><p>Pure reading, fastest to open. Click an image or diagram to zoom and pan.</p></div>
+        <div class="mode"><div class="k"><kbd>Ctrl</kbd>+<kbd>2</kbd></div><h3>Live edit</h3><p>Click a paragraph to edit its source in place; it renders again as you leave.</p></div>
+        <div class="mode"><div class="k"><kbd>Ctrl</kbd>+<kbd>3</kbd></div><h3>Source</h3><p>Plain-text editing with syntax colors, line numbers and list continuation.</p></div>
+        <div class="mode"><div class="k"><kbd>Ctrl</kbd>+<kbd>4</kbd></div><h3>Split</h3><p>Source on the left, preview on the right, scrolling kept in sync both ways.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="speed" aria-labelledby="h-speed">
+    <div class="wrap reveal">
+      <div class="eyebrow">Why it's fast</div>
+      <h2 id="h-speed">No bundled browser, so it's light</h2>
+      <p class="sub">Modu is built with Tauri 2 and draws with the WebView that is already part of the system. Markdown is rendered by a Rust backend (comrak) — about 2 ms for a 100 KB document — instead of starting a whole copy of Chromium the way Electron apps do.</p>
+      <table class="compare">
+        <thead><tr><th scope="col"></th><th scope="col">Double-click to content</th><th scope="col">Install size</th><th scope="col">Built with</th></tr></thead>
+        <tbody>
+          <tr class="us"><th scope="row">Modu</th><td>~0.12 s</td><td>~10 MB</td><td>Tauri 2 + system WebView + Rust</td></tr>
+          <tr><th scope="row">Typical Electron editor</th><td>0.8–1.5 s</td><td>150 MB+</td><td>Bundled Chromium + Node.js</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Modu figures measured on the release build under Windows 11. Electron figures are a typical range for apps of this kind; results vary by machine and document.</p>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="h-faq">
+    <div class="wrap reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2 id="h-faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details open><summary>Is Modu free?</summary><p>Yes. Modu is free to download and use.</p></details>
+        <details><summary>Which operating systems does Modu support?</summary><p>Modu is available for Windows 10 and 11 today. A macOS version is in development.</p></details>
+        <details><summary>How do I make Modu the default app for .md files?</summary><p>The installer registers <code>.md</code> and <code>.markdown</code> automatically. If Windows still opens them with another app, right-click a .md file, choose <em>Open with → Choose another app</em>, pick Modu and tick <em>Always use this app</em>.</p></details>
+        <details><summary>Will Modu change my file's encoding or line endings?</summary><p>No. Modu detects and keeps the original encoding (UTF-8, UTF-8 with BOM, Big5 and others) and line endings (CRLF or LF), so saved files keep their original format byte for byte.</p></details>
+        <details><summary>Does Modu need an internet connection or an account?</summary><p>No. Modu is an offline desktop app; your documents stay on your computer and there is no sign-up. It only goes online to check for updates and to show web images that a document links to.</p></details>
+        <details><summary>How is Modu different from other Markdown editors?</summary><p>Modu puts opening speed and quiet reading first. It is built with Tauri and the system WebView instead of bundling a browser engine, so the app is about 10 MB and a double-clicked .md file appears rendered in about 0.12 s. It opens in preview mode, and you switch to live edit or source only when you need to.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="dl" id="download">
+    <h2>Try Modu now</h2>
+    <p class="sub">Download the installer, then double-click any .md file to start reading. New versions install themselves.</p>
+    <a class="btn btn-primary" href="https://github.com/ModuMD/modu-release/releases/latest">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z"/></svg>
+      Download for Windows
+    </a>
+    <p class="small">Get <code>Modu_x.y.z_x64-setup.exe</code> (recommended, updates itself). The portable <code>modu.exe</code> needs Microsoft Edge WebView2 already installed.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Modu</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/ModuMD/modu-release/releases">All releases</a>
+      <a href="https://github.com/ModuMD">GitHub</a>
+      <a href="../" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var d = document, h = d.getElementById('top');
+    function f() { h.classList.toggle('scrolled', scrollY > 8); }
+    addEventListener('scroll', f, { passive: true }); f();
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // demo animations: pause button swaps the animated image for its still frame
+    d.querySelectorAll('.demo-frame').forEach(function (fr) {
+      var img = fr.querySelector('img'), b = fr.querySelector('.demo-toggle'), anim = img.getAttribute('src');
+      function set(paused) {
+        img.src = paused ? img.dataset.poster : anim;
+        b.setAttribute('aria-pressed', paused); b.setAttribute('aria-label', paused ? b.dataset.play : b.dataset.pause);
+        fr.classList.toggle('paused', paused);
+      }
+      b.addEventListener('click', function () { set(!fr.classList.contains('paused')); });
+      if (still) set(true);
+    });
+    if (still || !('IntersectionObserver' in window)) return;
+    // only what is still below the fold animates in; anything already on screen stays put
+    d.querySelectorAll('.reveal').forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); });
+    d.documentElement.classList.add('js-reveal');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in'); io.unobserve(e.target);
+        e.target.querySelectorAll('[data-to]').forEach(count);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    d.querySelectorAll('.reveal:not(.in)').forEach(function (el) { io.observe(el); });
+    // stats count up once they scroll into view (the final text is already in the HTML)
+    function count(el) {
+      var to = +el.dataset.to, txt = el.textContent, t0 = performance.now();
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = txt.replace(String(to), String(Math.round(to * e)));
+        if (k < 1) requestAnimationFrame(step); else el.textContent = txt;
+      })(t0);
+    }
+  })();
+</script>
+</body>
+</html>
