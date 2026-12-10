@@ -34,9 +34,28 @@
     document.querySelectorAll('[data-ver]').forEach(function (el) { el.textContent = c.ver; });
   });
 
+  // GoatCounter event per click, e.g. "download-zh-hero". count.js sends with sendBeacon,
+  // so the hit survives the page navigating away to the installer / GitHub.
+  var GC = 'https://modumd.goatcounter.com/count';
+  function track(l) {
+    var where = l.closest('#download') ? 'bottom' : l.closest('header') ? 'header' : 'hero';
+    var lang = /^en/i.test(document.documentElement.lang) ? 'en' : 'zh';
+    var path = 'download-' + lang + '-' + where;
+    var title = 'Download (' + lang + ', ' + where + ')';
+    try {
+      if (window.goatcounter && goatcounter.count) {
+        goatcounter.count({ path: path, title: title, event: true });
+      } else if (navigator.sendBeacon && !/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
+        // count.js not loaded yet (or blocked): hit the endpoint directly
+        navigator.sendBeacon(GC + '?e=true&p=' + encodeURIComponent(path) + '&t=' + encodeURIComponent(title));
+      }
+    } catch (err) { }
+  }
+
   // a click before the lookup finishes waits for it rather than falling through to GitHub
   links.forEach(function (l) {
     l.addEventListener('click', function (e) {
+      track(l);
       if (ready !== null || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
       latest.then(function (c) { location.href = c ? c.url : l.href; });
