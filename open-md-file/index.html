@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>.md 檔怎麼開？Windows 開啟 Markdown 檔的 3 種方法｜Modu 默讀</title>
+  <meta name="description"
+    content="收到 README.md 或 AI 產生的 .md 檔不知道怎麼開？整理 Windows 開啟 Markdown 檔的 3 種方法：VS Code、GitHub、Markdown 閱讀器，以及怎麼把 .md 設成雙擊就用閱讀器開啟。">
+  <link rel="canonical" href="https://modumd.github.io/open-md-file/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://modumd.github.io/open-md-file/">
+  <link rel="alternate" hreflang="en" href="https://modumd.github.io/en/open-md-file/">
+  <link rel="alternate" hreflang="x-default" href="https://modumd.github.io/en/open-md-file/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Modu 默讀">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://modumd.github.io/open-md-file/">
+  <meta property="og:title" content=".md 檔怎麼開？Windows 開啟 Markdown 檔的 3 種方法">
+  <meta property="og:description" content="VS Code、GitHub、Markdown 閱讀器，各自適合什麼情況，以及怎麼讓 .md 雙擊就開。">
+  <meta property="og:image" content="https://modumd.github.io/assets/og-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Modu 默讀：極簡 Markdown 閱讀與編輯器">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/site.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://modumd.github.io/open-md-file/#article",
+      "headline": ".md 檔怎麼開？Windows 開啟 Markdown 檔的 3 種方法",
+      "description": "Windows 開啟 Markdown（.md）檔的 3 種方法，以及怎麼把 .md 設成雙擊就用閱讀器開啟。",
+      "inLanguage": "zh-Hant-TW",
+      "url": "https://modumd.github.io/open-md-file/",
+      "image": "https://modumd.github.io/assets/og-zh.png",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "author": { "@type": "Organization", "name": "Modu 默讀", "url": "https://modumd.github.io/" },
+      "publisher": { "@type": "Organization", "name": "Modu 默讀", "logo": "https://modumd.github.io/assets/icon-512.png" },
+      "about": { "@id": "https://modumd.github.io/#app" },
+      "isPartOf": { "@id": "https://modumd.github.io/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Modu 默讀", "item": "https://modumd.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "文章", "item": "https://modumd.github.io/articles/" },
+        { "@type": "ListItem", "position": 3, "name": "怎麼開 .md 檔", "item": "https://modumd.github.io/open-md-file/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": ".md 和 .markdown 有什麼不同？",
+          "acceptedAnswer": { "@type": "Answer", "text": "沒有不同，都是 Markdown 檔，只是副檔名寫法不一樣。Modu 安裝時兩種都會註冊。" } },
+        { "@type": "Question", "name": "為什麼用文字編輯器打開，看到一堆 # 和 * 符號？",
+          "acceptedAnswer": { "@type": "Answer", "text": "那些是 Markdown 的格式標記，例如 # 代表標題、** 代表粗體。要由 Markdown 閱讀器把它們排成標題、粗體與清單，才是作者想給你看的樣子。" } },
+        { "@type": "Question", "name": "打開 .md 檔安全嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": ".md 是純文字檔，本身不能執行程式。" } },
+        { "@type": "Question", "name": "用 Modu 開了之後可以直接修改嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "可以。按 Ctrl+2 切到即時編輯，點段落就能改；存檔時原本的編碼（含 Big5）與換行都會保留。" } },
+        { "@type": "Question", "name": "Modu 要付費嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不用。Modu 可免費下載使用，目前提供 Windows 10／11 版本，macOS 版開發中。" } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body data-page="openmd">
+  <a class="skip" href="#main">跳到主要內容</a>
+
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Modu 默讀 首頁">
+        <img src="/assets/logo-96.png" width="30" height="30" alt="">
+        Modu <small>默讀</small>
+      </a>
+      <nav class="nav" aria-label="主要導覽">
+        <a href="/#highlights">亮點</a>
+        <a href="/#features">功能</a>
+        <a href="/articles/" aria-current="true">文章</a>
+        <a href="/#faq">常見問題</a>
+      </nav>
+      <a class="lang" href="/en/open-md-file/" hreflang="en" lang="en">English</a>
+      <a class="btn btn-primary btn-sm" data-dl href="https://github.com/ModuMD/modu-release/releases/latest/download/Modu_x64-setup.exe">下載</a>
+    </div>
+  </header>
+
+  <main id="main" class="doc-page">
+    <article class="wrap doc">
+      <nav class="crumbs" aria-label="導覽路徑"><a href="/">Modu 默讀</a><span aria-hidden="true">›</span><a href="/articles/">文章</a><span aria-hidden="true">›</span>怎麼開 .md 檔</nav>
+      <h1>.md 檔怎麼開？<br>Windows 開啟 Markdown 檔的 3 種方法</h1>
+      <p class="lead">收到 <code>README.md</code>、會議筆記，或從 AI 對話存下來的 .md 檔，雙擊卻不知道該用什麼開？這頁整理 Windows 上常見的 3 種開法，以及怎麼讓 .md 以後雙擊就直接排好版顯示。</p>
+      <p class="updated">更新於 2026 年 12 月</p>
+
+      <h2 id="what">.md 檔是什麼？</h2>
+      <p>.md 是 <strong>Markdown</strong> 檔：一種用簡單符號標出格式的純文字。<code>#</code> 是標題、<code>**粗體**</code> 是粗體、<code>-</code> 開頭是清單。GitHub 專案的說明文件、技術文件、筆記軟體，還有 ChatGPT、Claude 這類 AI 產生的內容，大多都是 Markdown。</p>
+      <p>因為它是純文字，任何文字編輯器都打得開；但要看到排好版的樣子，需要能「渲染」Markdown 的程式。同一份檔案，兩種看法差別像這樣：</p>
+      <div class="pair">
+        <figure>
+          <figcaption>用一般文字編輯器看到的</figcaption>
+<pre><code># 專案說明
+
+這是 **重要** 的設定步驟：
+
+- 安裝 Node.js
+- 執行 `npm install`
+
+| 參數 | 說明 |
+|------|------|
+| port | 連接埠 |</code></pre>
+        </figure>
+        <figure>
+          <figcaption>用 Markdown 閱讀器看到的</figcaption>
+          <div class="rendered">
+            <div class="r-h1">專案說明</div>
+            <p>這是 <strong>重要</strong> 的設定步驟：</p>
+            <ul>
+              <li>安裝 Node.js</li>
+              <li>執行 <code>npm install</code></li>
+            </ul>
+            <table>
+              <thead><tr><th>參數</th><th>說明</th></tr></thead>
+              <tbody><tr><td>port</td><td>連接埠</td></tr></tbody>
+            </table>
+          </div>
+        </figure>
+      </div>
+
+      <h2 id="compare">3 種方法快速比較</h2>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead>
+            <tr><th scope="col">方法</th><th scope="col">看得到排版嗎</th><th scope="col">適合</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href="#vscode">VS Code</a></th><td>可以（要另開預覽）</td><td>已經裝了 VS Code 的開發者</td></tr>
+            <tr><th scope="row"><a href="#github">GitHub／瀏覽器</a></th><td>GitHub 上可以；本機檔案拖進瀏覽器不行</td><td>檔案本來就放在 GitHub</td></tr>
+            <tr class="us"><th scope="row"><a href="#reader">Markdown 閱讀器</a></th><td>可以，雙擊就是排好版的樣子</td><td>常常需要讀 .md 的人</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="vscode">方法一：用 VS Code 預覽</h2>
+      <p>如果電腦裡已經有 <strong>Visual Studio Code</strong>：開啟 .md 檔後按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> 開預覽，或按 <kbd>Ctrl</kbd>+<kbd>K</kbd> 再按 <kbd>V</kbd>，原始碼和預覽左右並排。</p>
+      <p>對開發者很方便；但 VS Code 是完整的程式開發工具，只為了讀一份文件而開它有點重，而且每次都要多按一步才看得到排版。</p>
+
+      <h2 id="github">方法二：放到 GitHub，或用瀏覽器</h2>
+      <p>GitHub 會自動把專案裡的 .md 檔排好版顯示，<code>README.md</code> 就是這樣出現在專案首頁的。如果檔案本來就在 GitHub 上，直接在網頁看最省事。</p>
+      <p>但電腦裡的 .md 檔直接拖進 Chrome 或 Edge，通常只會看到原始文字（或被當成下載）。為了看一份本機文件而上傳到網路，也不一定適合，尤其是公司內部文件。</p>
+
+      <h2 id="reader">方法三：裝一個 Markdown 閱讀器</h2>
+      <p>如果你常常要讀 .md 檔，最省事的是裝一個 Markdown 閱讀器，並設成 .md 的預設程式，之後<strong>雙擊就是排好版的樣子</strong>。</p>
+      <p>我們做的 <a href="/">Modu 默讀</a> 就是為這件事設計的：</p>
+      <ul class="ticks">
+        <li>雙擊 .md 約 <strong>0.12 秒</strong>就看到內容，執行檔約 <strong>10 MB</strong></li>
+        <li>預設純閱讀，需要時 <kbd>Ctrl</kbd>+<kbd>2</kbd> 直接在排好的畫面上修改</li>
+        <li>表格、程式碼上色、Mermaid 圖表、KaTeX 數學公式都畫得出來</li>
+        <li>可以開整個資料夾，用檔案樹切換文件、全文搜尋</li>
+        <li>保留原本的編碼（含 Big5）與換行，老文件不會變亂碼</li>
+        <li>免費，不用註冊、不用網路帳號</li>
+      </ul>
+      <figure class="demo doc-demo">
+        <div class="demo-frame">
+          <img src="/assets/demo/startup-zh.webp" data-poster="/assets/demo/startup-zh-poster.webp" width="1080"
+            height="675" loading="lazy" decoding="async" alt="在檔案總管雙擊 README.md，Modu 視窗隨即出現並顯示渲染好的文件">
+          <button class="demo-toggle" type="button" aria-pressed="false" aria-label="暫停動畫" data-pause="暫停動畫"
+            data-play="播放動畫"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7" y="5" width="3.5" height="14" rx="1" />
+              <rect x="13.5" y="5" width="3.5" height="14" rx="1" />
+            </svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" />
+            </svg></button>
+        </div>
+        <figcaption>在檔案總管雙擊 README.md → Modu 立即開啟</figcaption>
+      </figure>
+      <p class="cta-inline">
+        <a class="btn btn-primary" data-dl href="https://github.com/ModuMD/modu-release/releases/latest/download/Modu_x64-setup.exe">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z" />
+          </svg>
+          免費下載 Windows 版
+        </a>
+        <span class="small">Windows 10／11 · 約 10 MB</span>
+      </p>
+
+      <h2 id="default">讓 .md 檔以後雙擊就用閱讀器開</h2>
+      <p>安裝 Modu 時會自動註冊 <code>.md</code> 與 <code>.markdown</code>。如果雙擊後還是用別的程式開，可以手動改：</p>
+      <ol>
+        <li>在任一個 .md 檔上按右鍵 →「開啟檔案」→「選擇其他應用程式」。</li>
+        <li>在清單中選「Modu」。</li>
+        <li>Windows 11 按「一律」；Windows 10 先勾選「一律使用此應用程式」再按「確定」。</li>
+      </ol>
+      <p>也可以到「設定 → 應用程式 → 預設應用程式」，在上方的搜尋框輸入 <code>.md</code>，把預設程式改成 Modu。</p>
+
+      <h2 id="faq">常見問題</h2>
+      <div class="faq">
+        <details>
+          <summary>.md 和 .markdown 有什麼不同？</summary>
+          <p>沒有不同，都是 Markdown 檔，只是副檔名寫法不一樣。Modu 安裝時兩種都會註冊。</p>
+        </details>
+        <details>
+          <summary>為什麼用文字編輯器打開，看到一堆 # 和 * 符號？</summary>
+          <p>那些是 Markdown 的格式標記，例如 <code>#</code> 代表標題、<code>**</code> 代表粗體。要由 Markdown 閱讀器把它們排成標題、粗體與清單，才是作者想給你看的樣子。</p>
+        </details>
+        <details>
+          <summary>打開 .md 檔安全嗎？</summary>
+          <p>.md 是純文字檔，本身不能執行程式。</p>
+        </details>
+        <details>
+          <summary>用 Modu 開了之後可以直接修改嗎？</summary>
+          <p>可以。按 <kbd>Ctrl</kbd>+<kbd>2</kbd> 切到即時編輯，點段落就能改；存檔時原本的編碼（含 Big5）與換行都會保留。</p>
+        </details>
+        <details>
+          <summary>Modu 要付費嗎？</summary>
+          <p>不用。Modu 可免費下載使用，目前提供 Windows 10／11 版本，macOS 版開發中。</p>
+        </details>
+      </div>
+
+      <aside class="related" aria-label="延伸閱讀">
+        <a href="/typora-alternative/"><b>在找 Typora 的免費替代品？</b><span>Modu 和 Typora 的差別 →</span></a>
+        <a href="/"><b>Modu 默讀介紹</b><span>四種模式、功能與實際操作 →</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Modu 默讀</span>
+      <nav aria-label="頁尾連結">
+        <a href="https://github.com/ModuMD/modu-release/releases">所有版本</a>
+        <a href="https://github.com/ModuMD">GitHub</a>
+        <a href="/en/open-md-file/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/page.js" defer></script>
+  <script src="/assets/download.js" defer></script>
+  <script data-goatcounter="https://modumd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+
+</html>

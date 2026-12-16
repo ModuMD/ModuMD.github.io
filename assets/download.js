@@ -1,4 +1,5 @@
-// Download buttons: count each click as a GoatCounter event, e.g. "download-zh-hero".
+// Download buttons: count each click as a GoatCounter event, e.g. "download-zh-hero",
+// or "download-en-typora-hero" on a guide page.
 // The buttons link releases/latest/download/Modu_x64-setup.exe, a fixed-name copy that
 // modu's release.yml uploads with every release, so nothing here calls the GitHub API.
 (function () {
@@ -8,8 +9,9 @@
   // count.js sends with sendBeacon, so the hit survives the page navigating away
   function track(l) {
     var where = l.closest('#download') ? 'bottom' : l.closest('header') ? 'header' : 'hero';
-    var path = 'download-' + lang + '-' + where;
-    var title = 'Download (' + lang + ', ' + where + ')';
+    var page = document.body.dataset.page; // guide pages set data-page, e.g. "typora"
+    var path = 'download-' + lang + (page ? '-' + page : '') + '-' + where;
+    var title = 'Download (' + lang + (page ? ', ' + page : '') + ', ' + where + ')';
     try {
       if (window.goatcounter && goatcounter.count) {
         goatcounter.count({ path: path, title: title, event: true });

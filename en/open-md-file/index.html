@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to Open an MD File on Windows (3 Ways) | Modu</title>
+  <meta name="description"
+    content="Got a README.md or a .md file from an AI chat and don't know how to open it? Three ways to open Markdown files on Windows (VS Code, GitHub, a Markdown viewer) and how to make .md files open formatted with a double-click.">
+  <link rel="canonical" href="https://modumd.github.io/en/open-md-file/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://modumd.github.io/open-md-file/">
+  <link rel="alternate" hreflang="en" href="https://modumd.github.io/en/open-md-file/">
+  <link rel="alternate" hreflang="x-default" href="https://modumd.github.io/en/open-md-file/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Modu">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:url" content="https://modumd.github.io/en/open-md-file/">
+  <meta property="og:title" content="How to Open an MD File on Windows (3 Ways)">
+  <meta property="og:description" content="VS Code, GitHub or a Markdown viewer: what each is good for, and how to make .md files open formatted with a double-click.">
+  <meta property="og:image" content="https://modumd.github.io/assets/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Modu: a minimal Markdown viewer and editor">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/site.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://modumd.github.io/en/open-md-file/#article",
+      "headline": "How to Open an MD File on Windows (3 Ways)",
+      "description": "Three ways to open Markdown (.md) files on Windows, and how to make them open formatted with a double-click.",
+      "inLanguage": "en",
+      "url": "https://modumd.github.io/en/open-md-file/",
+      "image": "https://modumd.github.io/assets/og-en.png",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "author": { "@type": "Organization", "name": "Modu", "url": "https://modumd.github.io/en/" },
+      "publisher": { "@type": "Organization", "name": "Modu", "logo": "https://modumd.github.io/assets/icon-512.png" },
+      "about": { "@id": "https://modumd.github.io/#app" },
+      "isPartOf": { "@id": "https://modumd.github.io/en/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Modu", "item": "https://modumd.github.io/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Articles", "item": "https://modumd.github.io/en/articles/" },
+        { "@type": "ListItem", "position": 3, "name": "How to open an MD file", "item": "https://modumd.github.io/en/open-md-file/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What's the difference between .md and .markdown?",
+          "acceptedAnswer": { "@type": "Answer", "text": "None. Both are Markdown files with a different extension. Modu registers both when installed." } },
+        { "@type": "Question", "name": "Why do I see # and * symbols when I open it in a text editor?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Those are Markdown formatting marks: # starts a heading, ** makes text bold. A Markdown viewer turns them into headings, bold text and lists, which is what the author meant you to see." } },
+        { "@type": "Question", "name": "Is it safe to open an .md file?",
+          "acceptedAnswer": { "@type": "Answer", "text": "An .md file is plain text and cannot run programs by itself." } },
+        { "@type": "Question", "name": "Can I edit the file after opening it in Modu?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Press Ctrl+2 for live editing and click any paragraph to change it. Saving keeps the file's original encoding and line endings." } },
+        { "@type": "Question", "name": "Is Modu free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, Modu is free to download and use. It runs on Windows 10 and 11; a macOS version is in development." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body data-page="openmd">
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="brand" href="/en/" aria-label="Modu home">
+        <img src="/assets/logo-96.png" width="30" height="30" alt="">
+        Modu <small lang="zh-Hant">默讀</small>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/en/#highlights">Highlights</a>
+        <a href="/en/#features">Features</a>
+        <a href="/en/articles/" aria-current="true">Articles</a>
+        <a href="/en/#faq">FAQ</a>
+      </nav>
+      <a class="lang" href="/open-md-file/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      <a class="btn btn-primary btn-sm" data-dl href="https://github.com/ModuMD/modu-release/releases/latest/download/Modu_x64-setup.exe">Download</a>
+    </div>
+  </header>
+
+  <main id="main" class="doc-page">
+    <article class="wrap doc">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Modu</a><span aria-hidden="true">›</span><a href="/en/articles/">Articles</a><span aria-hidden="true">›</span>How to open an MD file</nav>
+      <h1>How to open an MD file on Windows: 3 ways</h1>
+      <p class="lead">Someone sent you a <code>README.md</code>, or you saved notes from an AI chat as a .md file, and now you're not sure what to open it with. Here are three common ways to open Markdown files on Windows, and how to make them open nicely formatted with a double-click from now on.</p>
+      <p class="updated">Updated December 2026</p>
+
+      <h2 id="what">What is an .md file?</h2>
+      <p>An .md file is a <strong>Markdown</strong> file: plain text that uses simple symbols for formatting. <code>#</code> starts a heading, <code>**bold**</code> is bold, a line starting with <code>-</code> is a list item. READMEs on GitHub, technical docs, note-taking apps and AI tools like ChatGPT and Claude all use Markdown.</p>
+      <p>Because it's plain text, any text editor can open it. To see it formatted, though, you need a program that <em>renders</em> Markdown. Here is the same file both ways:</p>
+      <div class="pair">
+        <figure>
+          <figcaption>In a plain text editor</figcaption>
+<pre><code># Project setup
+
+These steps are **important**:
+
+- Install Node.js
+- Run `npm install`
+
+| Option | Meaning |
+|--------|---------|
+| port   | Port    |</code></pre>
+        </figure>
+        <figure>
+          <figcaption>In a Markdown viewer</figcaption>
+          <div class="rendered">
+            <div class="r-h1">Project setup</div>
+            <p>These steps are <strong>important</strong>:</p>
+            <ul>
+              <li>Install Node.js</li>
+              <li>Run <code>npm install</code></li>
+            </ul>
+            <table>
+              <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+              <tbody><tr><td>port</td><td>Port</td></tr></tbody>
+            </table>
+          </div>
+        </figure>
+      </div>
+
+      <h2 id="compare">The 3 ways at a glance</h2>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col">Shows formatting?</th><th scope="col">Best for</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href="#vscode">VS Code</a></th><td>Yes, in a separate preview</td><td>Developers who already use VS Code</td></tr>
+            <tr><th scope="row"><a href="#github">GitHub / browser</a></th><td>On GitHub, yes; a local file dropped into a browser, no</td><td>Files that already live on GitHub</td></tr>
+            <tr class="us"><th scope="row"><a href="#reader">Markdown viewer</a></th><td>Yes, formatted the moment you double-click</td><td>Anyone who reads .md files often</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="vscode">1. Preview it in VS Code</h2>
+      <p>If you already have <strong>Visual Studio Code</strong>, open the .md file and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> for a preview, or <kbd>Ctrl</kbd>+<kbd>K</kbd> then <kbd>V</kbd> to see source and preview side by side.</p>
+      <p>Great for developers. But VS Code is a full development environment: it's a lot to launch just to read a document, and you need an extra step every time to see the formatting.</p>
+
+      <h2 id="github">2. Put it on GitHub, or use a browser</h2>
+      <p>GitHub renders .md files in a repository automatically. That's how a <code>README.md</code> ends up on a project's front page. If the file is already on GitHub, reading it there is easiest.</p>
+      <p>A local .md file dragged into Chrome or Edge, though, usually shows as raw text (or gets downloaded). And uploading a document just to read it isn't always appropriate, especially for internal work files.</p>
+
+      <h2 id="reader">3. Install a Markdown viewer</h2>
+      <p>If you read .md files often, the easiest option is a Markdown viewer set as the default app for .md. Then <strong>a double-click shows the formatted document</strong>.</p>
+      <p>That's exactly what we built <a href="/en/">Modu</a> for:</p>
+      <ul class="ticks">
+        <li>Double-click an .md file and see it in about <strong>0.12 seconds</strong>; the app is about <strong>10 MB</strong></li>
+        <li>Opens read-only by default; press <kbd>Ctrl</kbd>+<kbd>2</kbd> to edit right in the formatted view</li>
+        <li>Tables, syntax-highlighted code, Mermaid diagrams and KaTeX math all render</li>
+        <li>Open a whole folder, switch files in a file tree, search across all of them</li>
+        <li>Keeps the file's original encoding and line endings</li>
+        <li>Free, no sign-up, no online account</li>
+      </ul>
+      <figure class="demo doc-demo">
+        <div class="demo-frame">
+          <img src="/assets/demo/startup-en.webp" data-poster="/assets/demo/startup-en-poster.webp" width="1080"
+            height="675" loading="lazy" decoding="async" alt="Double-clicking README.md in File Explorer; the Modu window appears almost instantly, showing the rendered document">
+          <button class="demo-toggle" type="button" aria-pressed="false" aria-label="Pause animation" data-pause="Pause animation"
+            data-play="Play animation"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7" y="5" width="3.5" height="14" rx="1" />
+              <rect x="13.5" y="5" width="3.5" height="14" rx="1" />
+            </svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" />
+            </svg></button>
+        </div>
+        <figcaption>Double-click README.md in File Explorer → Modu opens instantly</figcaption>
+      </figure>
+      <p class="cta-inline">
+        <a class="btn btn-primary" data-dl href="https://github.com/ModuMD/modu-release/releases/latest/download/Modu_x64-setup.exe">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z" />
+          </svg>
+          Download free for Windows
+        </a>
+        <span class="small">Windows 10 / 11 · about 10 MB</span>
+      </p>
+
+      <h2 id="default">Make .md files open in the viewer by default</h2>
+      <p>The Modu installer registers <code>.md</code> and <code>.markdown</code> automatically. If double-clicking still opens another program, change it by hand:</p>
+      <ol>
+        <li>Right-click any .md file → <b>Open with</b> → <b>Choose another app</b>.</li>
+        <li>Pick <b>Modu</b> from the list.</li>
+        <li>On Windows 11, click <b>Always</b>. On Windows 10, tick <b>Always use this app to open .md files</b>, then click <b>OK</b>.</li>
+      </ol>
+      <p>Or go to <b>Settings → Apps → Default apps</b>, type <code>.md</code> in the search box at the top, and set the default to Modu.</p>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>What's the difference between .md and .markdown?</summary>
+          <p>None. Both are Markdown files with a different extension. Modu registers both when installed.</p>
+        </details>
+        <details>
+          <summary>Why do I see # and * symbols when I open it in a text editor?</summary>
+          <p>Those are Markdown formatting marks: <code>#</code> starts a heading, <code>**</code> makes text bold. A Markdown viewer turns them into headings, bold text and lists, which is what the author meant you to see.</p>
+        </details>
+        <details>
+          <summary>Is it safe to open an .md file?</summary>
+          <p>An .md file is plain text and cannot run programs by itself.</p>
+        </details>
+        <details>
+          <summary>Can I edit the file after opening it in Modu?</summary>
+          <p>Yes. Press <kbd>Ctrl</kbd>+<kbd>2</kbd> for live editing and click any paragraph to change it. Saving keeps the file's original encoding and line endings.</p>
+        </details>
+        <details>
+          <summary>Is Modu free?</summary>
+          <p>Yes, Modu is free to download and use. It runs on Windows 10 and 11; a macOS version is in development.</p>
+        </details>
+      </div>
+
+      <aside class="related" aria-label="Related">
+        <a href="/en/typora-alternative/"><b>Looking for a free Typora alternative?</b><span>How Modu compares with Typora →</span></a>
+        <a href="/en/"><b>About Modu</b><span>Four modes, features and demos →</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Modu</span>
+      <nav aria-label="Footer">
+        <a href="https://github.com/ModuMD/modu-release/releases">All releases</a>
+        <a href="https://github.com/ModuMD">GitHub</a>
+        <a href="/open-md-file/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/page.js" defer></script>
+  <script src="/assets/download.js" defer></script>
+  <script data-goatcounter="https://modumd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+
+</html>

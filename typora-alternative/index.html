@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>免費的 Typora 替代品：Modu 默讀｜輕量 Markdown 編輯器（Windows）</title>
+  <meta name="description"
+    content="在找免費的 Typora 替代品？Modu 默讀同樣有所見即所得的即時編輯，免費、執行檔約 10 MB、雙擊 0.12 秒開啟。比較 Modu 與 Typora 的價格、平台、功能，以及各自適合誰。">
+  <link rel="canonical" href="https://modumd.github.io/typora-alternative/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://modumd.github.io/typora-alternative/">
+  <link rel="alternate" hreflang="en" href="https://modumd.github.io/en/typora-alternative/">
+  <link rel="alternate" hreflang="x-default" href="https://modumd.github.io/en/typora-alternative/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Modu 默讀">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://modumd.github.io/typora-alternative/">
+  <meta property="og:title" content="免費的 Typora 替代品：Modu 默讀">
+  <meta property="og:description" content="同樣是所見即所得的 Markdown 編輯，免費、10 MB、雙擊就開。Modu 與 Typora 的比較。">
+  <meta property="og:image" content="https://modumd.github.io/assets/og-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Modu 默讀：極簡 Markdown 閱讀與編輯器">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/site.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://modumd.github.io/typora-alternative/#article",
+      "headline": "免費的 Typora 替代品：Modu 默讀",
+      "description": "比較 Modu 默讀與 Typora 的價格、平台、功能，以及各自適合誰。",
+      "inLanguage": "zh-Hant-TW",
+      "url": "https://modumd.github.io/typora-alternative/",
+      "image": "https://modumd.github.io/assets/og-zh.png",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "author": { "@type": "Organization", "name": "Modu 默讀", "url": "https://modumd.github.io/" },
+      "publisher": { "@type": "Organization", "name": "Modu 默讀", "logo": "https://modumd.github.io/assets/icon-512.png" },
+      "about": { "@id": "https://modumd.github.io/#app" },
+      "isPartOf": { "@id": "https://modumd.github.io/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Modu 默讀", "item": "https://modumd.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "文章", "item": "https://modumd.github.io/articles/" },
+        { "@type": "ListItem", "position": 3, "name": "Typora 替代品", "item": "https://modumd.github.io/typora-alternative/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Typora 還有免費版嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "Typora 從 2021 年底 1.0 版起改為付費軟體，提供試用期，試用後需要購買授權。Modu 默讀可免費下載使用。" } },
+        { "@type": "Question", "name": "從 Typora 換到 Modu，檔案要轉換嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不用。兩者都直接讀寫一般的 .md 檔，用 Modu 開啟原本的檔案或資料夾即可。用相對路徑引用的圖片照常顯示。" } },
+        { "@type": "Question", "name": "Modu 可以匯出 PDF 或 Word 嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "目前還不行。匯出 PDF、Word、HTML 正在開發中，未來預計支援；如果現在就常需要匯出，Typora 會比較適合。" } },
+        { "@type": "Question", "name": "Modu 有 Mac 版嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "目前提供 Windows 10／11 版本，macOS 版開發中。" } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body data-page="typora">
+  <a class="skip" href="#main">跳到主要內容</a>
+
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Modu 默讀 首頁">
+        <img src="/assets/logo-96.png" width="30" height="30" alt="">
+        Modu <small>默讀</small>
+      </a>
+      <nav class="nav" aria-label="主要導覽">
+        <a href="/#highlights">亮點</a>
+        <a href="/#features">功能</a>
+        <a href="/articles/" aria-current="true">文章</a>
+        <a href="/#faq">常見問題</a>
+      </nav>
+      <a class="lang" href="/en/typora-alternative/" hreflang="en" lang="en">English</a>
+      <a class="btn btn-primary btn-sm" data-dl href="https://github.com/ModuMD/modu-release/releases/latest/download/Modu_x64-setup.exe">下載</a>
+    </div>
+  </header>
+
+  <main id="main" class="doc-page">
+    <article class="wrap doc">
+      <nav class="crumbs" aria-label="導覽路徑"><a href="/">Modu 默讀</a><span aria-hidden="true">›</span><a href="/articles/">文章</a><span aria-hidden="true">›</span>Typora 替代品</nav>
+      <h1>在找免費的 Typora 替代品？</h1>
+      <p class="lead">Typora 讓很多人愛上「所見即所得」的 Markdown 編輯，但它從 2021 年底 1.0 版起改為付費。如果你主要在 Windows 上讀寫 .md 檔，<a href="/">Modu 默讀</a>提供同樣的即時編輯體驗：<strong>免費、執行檔約 10 MB、雙擊約 0.12 秒開啟</strong>。</p>
+      <p class="updated">更新於 2026 年 12 月</p>
+
+      <figure class="shot-inline">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" type="image/webp"
+            srcset="/assets/shot-zh-dark-1280.webp 1280w, /assets/shot-zh-dark.webp 2560w" sizes="(max-width: 860px) 100vw, 772px">
+          <source type="image/webp" srcset="/assets/shot-zh-light-1280.webp 1280w, /assets/shot-zh-light.webp 2560w"
+            sizes="(max-width: 860px) 100vw, 772px">
+          <img src="/assets/shot-zh-light-1280.webp" width="1280" height="800"
+            alt="Modu 默讀的資料夾模式：左側為檔案樹，右側以檢視模式顯示渲染後的 Markdown 文件，右上角可切換檢視、即時、原始碼、分割四種模式">
+        </picture>
+      </figure>
+
+      <h2 id="compare">Modu 與 Typora 比較</h2>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Modu 默讀</th><th scope="col">Typora</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">價格</th><td class="yes">免費</td><td>付費買斷，可先試用</td></tr>
+            <tr><th scope="row">平台</th><td>Windows 10／11（macOS 開發中）</td><td class="yes">Windows、macOS、Linux</td></tr>
+            <tr><th scope="row">技術</th><td class="yes">Tauri 2＋系統 WebView＋Rust，不自帶瀏覽器</td><td>Electron，自帶 Chromium</td></tr>
+            <tr><th scope="row">雙擊 .md 開啟</th><td class="yes">約 0.12 秒，預設純閱讀</td><td>直接進入編輯畫面</td></tr>
+            <tr><th scope="row">所見即所得即時編輯</th><td class="yes">有</td><td class="yes">有</td></tr>
+            <tr><th scope="row">原始碼模式</th><td class="yes">有</td><td class="yes">有</td></tr>
+            <tr><th scope="row">左右分割預覽（捲動同步）</th><td class="yes">有</td><td class="no">無</td></tr>
+            <tr><th scope="row">Mermaid 圖表、數學公式</th><td class="yes">有（KaTeX）</td><td class="yes">有（MathJax）</td></tr>
+            <tr><th scope="row">資料夾檔案樹</th><td class="yes">有，移動檔案時自動更新連結</td><td class="yes">有</td></tr>
+            <tr><th scope="row">貼上圖片自動存檔</th><td class="yes">有，不用另外設定</td><td class="yes">有，需在偏好設定開啟</td></tr>
+            <tr><th scope="row">保留原檔編碼（含 Big5）與換行</th><td class="yes">有</td><td>—</td></tr>
+            <tr><th scope="row">匯出 PDF、Word、HTML</th><td>開發中，未來預計支援</td><td class="yes">有</td></tr>
+            <tr><th scope="row">外觀</th><td>深淺色主題、8 種強調色</td><td class="yes">多款主題，可自訂 CSS</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Typora 的資訊依其官網整理（2026 年 12 月）；「—」表示我們沒有核實。價格與功能可能變動，請以 Typora 官網為準。</p>
+
+      <h2 id="fit">怎麼選？</h2>
+      <div class="fit">
+        <div class="card">
+          <h3>Modu 比較適合，如果你……</h3>
+          <ul>
+            <li>主要在 Windows 上讀寫 .md</li>
+            <li>讀的比寫的多，想雙擊就秒開</li>
+            <li>不想為 Markdown 編輯器付費</li>
+            <li>需要原始碼與預覽左右並排</li>
+            <li>有 Big5 編碼的老文件，不想變亂碼</li>
+            <li>常在資料夾裡搬動檔案，希望連結自動跟著改</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Typora 比較適合，如果你……</h3>
+          <ul>
+            <li>需要在 Mac 或 Linux 上使用</li>
+            <li>現在就需要把文件匯出成 PDF、Word 或 HTML</li>
+            <li>想用 CSS 自訂主題、排版</li>
+            <li>需要專注模式、打字機模式等寫作功能</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="speed">為什麼 Modu 這麼輕？</h2>
+      <p>Typora 和許多桌面編輯器一樣以 Electron 打造，每次啟動都要帶起一整套 Chromium 瀏覽器。Modu 用 Tauri 2，借用 Windows 內建的 WebView 顯示畫面，Markdown 由 Rust 渲染（100 KB 約 2 ms），Mermaid 與編輯器這些比較重的部分等畫面出來後才在背景載入。所以執行檔只有約 10 MB，雙擊到看見內容約 0.12 秒。</p>
+
+      <h2 id="switch">從 Typora 換過來</h2>
+      <ol>
+        <li><strong>檔案不用轉換。</strong>兩者都直接讀寫一般的 .md 檔，用 Modu 開啟原本的檔案或整個資料夾即可。</li>
+        <li><strong>圖片照常顯示。</strong>用相對路徑引用的本機圖片、網路圖片都會顯示；之後在 Modu 貼上的圖片也會存進資料夾。</li>
+        <li><strong>設成預設程式。</strong>安裝時會自動註冊 <code>.md</code> 與 <code>.markdown</code>；如果還是用 Typora 開，照<a href="/open-md-file/#default">這幾個步驟</a>改成 Modu。</li>
+        <li><strong>少數語法不同。</strong>Modu 支援 CommonMark、GFM（表格、任務清單、刪除線、自動連結）、腳註、數學公式與 Mermaid；Typora 專屬的 <code>[toc]</code> 目錄、<code>==螢光標記==</code> 等擴充語法在 Modu 會以一般文字顯示。</li>
+      </ol>
+      <p class="cta-inline">
+        <a class="btn btn-primary" data-dl href="https://github.com/ModuMD/modu-release/releases/latest/download/Modu_x64-setup.exe">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z" />
+          </svg>
+          免費下載 Windows 版
+        </a>
+        <span class="small">Windows 10／11 · 約 10 MB · 新版自動更新</span>
+      </p>
+
+      <h2 id="faq">常見問題</h2>
+      <div class="faq">
+        <details>
+          <summary>Typora 還有免費版嗎？</summary>
+          <p>Typora 從 2021 年底 1.0 版起改為付費軟體，提供試用期，試用後需要購買授權。Modu 默讀可免費下載使用。</p>
+        </details>
+        <details>
+          <summary>從 Typora 換到 Modu，檔案要轉換嗎？</summary>
+          <p>不用。兩者都直接讀寫一般的 .md 檔，用 Modu 開啟原本的檔案或資料夾即可。用相對路徑引用的圖片照常顯示。</p>
+        </details>
+        <details>
+          <summary>Modu 可以匯出 PDF 或 Word 嗎？</summary>
+          <p>目前還不行。匯出 PDF、Word、HTML 正在開發中，未來預計支援；如果現在就常需要匯出，Typora 會比較適合。</p>
+        </details>
+        <details>
+          <summary>Modu 有 Mac 版嗎？</summary>
+          <p>目前提供 Windows 10／11 版本，macOS 版開發中。</p>
+        </details>
+      </div>
+
+      <p class="note">Typora 是其所有者的商標。Modu 默讀是獨立的軟體，與 Typora 沒有關係。</p>
+
+      <aside class="related" aria-label="延伸閱讀">
+        <a href="/open-md-file/"><b>.md 檔怎麼開？</b><span>Windows 開啟 Markdown 檔的 3 種方法 →</span></a>
+        <a href="/"><b>Modu 默讀介紹</b><span>四種模式、功能與實際操作 →</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Modu 默讀</span>
+      <nav aria-label="頁尾連結">
+        <a href="https://github.com/ModuMD/modu-release/releases">所有版本</a>
+        <a href="https://github.com/ModuMD">GitHub</a>
+        <a href="/en/typora-alternative/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/page.js" defer></script>
+  <script src="/assets/download.js" defer></script>
+  <script data-goatcounter="https://modumd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+
+</html>
